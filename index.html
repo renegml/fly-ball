@@ -21,6 +21,12 @@ body:not(.g) canvas { filter: blur(.6vmax) brightness(.75) saturate(1.2); transf
 
 /* menu */
 #m { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: min(1.6em, 5vmin); padding: 1em; text-align: center; transition: opacity .5s, visibility .5s; overflow-y: auto; }
+/* the menu scrolls when it's taller than the screen (a visible scroll bar); otherwise it stays in the middle */
+#m { place-content: safe center; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: auto; scrollbar-color: #ffffffb0 #00000033; }
+#m::-webkit-scrollbar { width: 14px; }
+#m::-webkit-scrollbar-thumb { background: #ffffffb0; border-radius: 7px; border: 3px solid transparent; background-clip: padding-box; }
+#m::-webkit-scrollbar-track { background: #00000033; }
+
 .g #m, .r #m, .m #l, .l #g { opacity: 0; visibility: hidden; }
 h1 { margin: 0; font: 900 4.6em/1 system-ui, sans-serif; letter-spacing: .03em; color: #fff;
   -webkit-text-stroke: .08em #173a7a; paint-order: stroke fill; text-shadow: 0 .08em 0 #173a7a, 0 .15em .3em #0005; }
